@@ -17,9 +17,6 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
---
--- Database: `database_livestock`
---
 
 -- --------------------------------------------------------
 
@@ -61,7 +58,7 @@ CREATE TABLE `health_record` (
 --
 
 CREATE TABLE `pig` (
-  `animal_id` int(11) NOT NULL,
+  `animal_id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `tag_number` varchar(50) NOT NULL,
   `breed` varchar(100) DEFAULT NULL,
   `gender` varchar(20) DEFAULT NULL CHECK (`gender` in ('Male','Female','Barrow','Gilt','Boar','Sow')),
