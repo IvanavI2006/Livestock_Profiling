@@ -7,7 +7,8 @@ $base = (strpos($_SERVER['PHP_SELF'], '/pages/') !== false) ? '../' : '';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PigTrack</title>
+  <title>Pig Profiling</title>
+  <link rel="icon" type="image/png" href="<?= $base ?>assets/images/logo.jpg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <link rel="stylesheet" href="<?= $base ?>assets/css/style.css">
 </head>
@@ -15,9 +16,8 @@ $base = (strpos($_SERVER['PHP_SELF'], '/pages/') !== false) ? '../' : '';
 <div class="app">
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <div class="logo-icon">🐷</div>
-      <div>
-        <div class="logo-text">PigTrack</div>
+        <img src="<?= $base ?>assets/images/logo.jpg" class="logo-icon" style="object-fit:cover;">      <div>
+        <div class="logo-text">Pig Profiling</div>
         <div class="logo-sub">Farm Management</div>
       </div>
     </div>
