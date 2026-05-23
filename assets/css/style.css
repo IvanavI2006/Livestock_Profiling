@@ -22,6 +22,9 @@
   --blue-bg: #E3EEF9;
   --radius: 10px;
   --radius-sm: 6px;
+  --border-md: rgba(0,0,0,0.14);
+
+
 }
 
 body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; }
