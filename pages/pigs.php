@@ -5,13 +5,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
 
     if ($action === 'add') {
-        $stmt = $pdo->prepare("INSERT INTO pig (tag_number, name, breed, gender, date_of_birth, status) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$_POST['tag_number'], $_POST['name'], $_POST['breed'], $_POST['gender'], $_POST['date_of_birth'], $_POST['status']]);
+        $stmt = $pdo->prepare("INSERT INTO pig (tag_number, breed, gender, date_of_birth, status) VALUES (?, ?, ?, ?, ?)");
+        $stmt->execute([$_POST['tag_number'], $_POST['breed'], $_POST['gender'], $_POST['date_of_birth'], $_POST['status']]);
     }
 
     if ($action === 'edit') {
-        $stmt = $pdo->prepare("UPDATE pig SET tag_number=?, name=?, breed=?, gender=?, date_of_birth=?, status=? WHERE animal_id=?");
-        $stmt->execute([$_POST['tag_number'], $_POST['name'], $_POST['breed'], $_POST['gender'], $_POST['date_of_birth'], $_POST['status'], $_POST['animal_id']]);
+        $stmt = $pdo->prepare("UPDATE pig SET tag_number=?, breed=?, gender=?, date_of_birth=?, status=? WHERE animal_id=?");
+        $stmt->execute([$_POST['tag_number'], $_POST['breed'], $_POST['gender'], $_POST['date_of_birth'], $_POST['status'], $_POST['animal_id']]);
     }
 
     if ($action === 'delete') {
@@ -43,7 +43,6 @@ require '../includes/header.php';
         <thead>
             <tr>
                 <th>Tag No</th>
-                <th>Name</th>
                 <th>Breed</th>
                 <th>Gender</th>
                 <th>Date of Birth</th>
@@ -54,12 +53,11 @@ require '../includes/header.php';
         </thead>
         <tbody>
         <?php if (empty($pigs)): ?>
-            <tr><td colspan="8" class="empty">No pigs recorded yet.</td></tr>
+            <tr><td colspan="7" class="empty">No pigs recorded yet.</td></tr>
         <?php else: ?>
             <?php foreach ($pigs as $p): ?>
             <tr>
                 <td><?= htmlspecialchars($p['tag_number']) ?></td>
-                <td><?= htmlspecialchars($p['name'] ?? '—') ?></td>
                 <td><?= htmlspecialchars($p['breed'] ?? '—') ?></td>
                 <td><?= htmlspecialchars($p['gender']) ?></td>
                 <td><?= $p['date_of_birth'] ? date('M d, Y', strtotime($p['date_of_birth'])) : '—' ?></td>
@@ -91,10 +89,6 @@ require '../includes/header.php';
                     <input type="text" name="tag_number" required>
                 </div>
                 <div class="form-group">
-                    <label>Name</label>
-                    <input type="text" name="name">
-                </div>
-                <div class="form-group">
                     <label>Breed</label>
                     <input type="text" name="breed">
                 </div>
@@ -112,7 +106,7 @@ require '../includes/header.php';
                     <label>Date of Birth</label>
                     <input type="date" name="date_of_birth">
                 </div>
-                <div class="form-group">
+                <div class="form-group" style="grid-column: span 2;">
                     <label>Status</label>
                     <select name="status">
                         <option value="Healthy">Healthy</option>
@@ -147,10 +141,6 @@ require '../includes/header.php';
                     <input type="text" name="tag_number" id="edit_tag_number" required>
                 </div>
                 <div class="form-group">
-                    <label>Name</label>
-                    <input type="text" name="name" id="edit_name">
-                </div>
-                <div class="form-group">
                     <label>Breed</label>
                     <input type="text" name="breed" id="edit_breed">
                 </div>
@@ -167,7 +157,7 @@ require '../includes/header.php';
                     <label>Date of Birth</label>
                     <input type="date" name="date_of_birth" id="edit_dob">
                 </div>
-                <div class="form-group">
+                <div class="form-group" style="grid-column: span 2;">
                     <label>Status</label>
                     <select name="status" id="edit_status">
                         <option value="Healthy">Healthy</option>
@@ -212,7 +202,6 @@ function closeModal(id) { document.getElementById(id).classList.remove('active')
 function openEdit(pig) {
     document.getElementById('edit_animal_id').value  = pig.animal_id;
     document.getElementById('edit_tag_number').value = pig.tag_number;
-    document.getElementById('edit_name').value       = pig.name ?? '';
     document.getElementById('edit_breed').value      = pig.breed ?? '';
     document.getElementById('edit_gender').value     = pig.gender;
     document.getElementById('edit_dob').value        = pig.date_of_birth ?? '';

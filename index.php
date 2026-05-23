@@ -8,7 +8,7 @@ $upcoming    = $pdo->query("SELECT COUNT(*) FROM vaccination_record WHERE next_d
 $overdue     = $pdo->query("SELECT COUNT(*) FROM vaccination_record WHERE next_due_date < CURDATE()")->fetchColumn();
 
 $vaccinations = $pdo->query("
-  SELECT v.*, p.tag_number, p.name
+  SELECT v.*, p.tag_number
   FROM vaccination_record v
   JOIN pig p ON p.animal_id = v.animal_id
   WHERE v.next_due_date <= DATE_ADD(CURDATE(), INTERVAL 30 DAY)
@@ -53,11 +53,10 @@ require 'includes/header.php';
         $past = strtotime($v['next_due_date']) < strtotime('today');
         $badge = $past ? 'badge-due' : ($days <= 7 ? 'badge-soon' : 'badge-ok');
         $label = $past ? 'Overdue' : ($days === 0 ? 'Today' : "In $days days");
-        $name  = $v['name'] ? $v['name'] : $v['tag_number'];
       ?>
       <div class="vacc-item">
         <div>
-          <div class="vacc-pig"><?= htmlspecialchars($v['tag_number']) ?> — <?= htmlspecialchars($name) ?></div>
+          <div class="vacc-pig"><?= htmlspecialchars($v['tag_number']) ?></div>
           <div class="vacc-sub"><?= htmlspecialchars($v['vaccine_name']) ?></div>
         </div>
         <span class="badge <?= $badge ?>"><?= $label ?></span>
