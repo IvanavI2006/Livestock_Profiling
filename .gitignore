@@ -1,0 +1,6 @@
+# React app dependencies & build output
+livestock-react/node_modules/
+livestock-react/dist/
+
+# IDE
+.idea/
