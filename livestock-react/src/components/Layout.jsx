@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import logo from '../assets/logo.jpg';
 
 const nav = [
@@ -22,19 +22,6 @@ function Clock() {
 }
 
 export default function Layout({ children }) {
-  const location = useLocation();
-
-  const pageTitle = () => {
-    const path = location.pathname;
-    if (path === '/') return 'Dashboard';
-    if (path === '/pigs') return 'Pigs';
-    if (path === '/health') return 'Health Records';
-    if (path === '/vaccinations') return 'Vaccinations';
-    if (path === '/breeding') return 'Breeding';
-    if (path === '/weight-log') return 'Weight Log';
-    return '';
-  };
-
   return (
     <div className="app">
       <aside className="sidebar">

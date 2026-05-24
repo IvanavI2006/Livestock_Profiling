@@ -1,4 +1,4 @@
-export default function Modal({ id, title, size, onClose, children }) {
+export default function Modal({ title, size, onClose, children }) {
   return (
     <div className={`modal-overlay active`} onClick={e => e.target === e.currentTarget && onClose()}>
       <div className={`modal${size === 'sm' ? ' modal-sm' : ''}`}>

@@ -51,33 +51,7 @@ export default function Health() {
     (r.veterinarian || '').toLowerCase().includes(search.toLowerCase())
   );
 
-  const PigForm = () => (
-    <div className="form-grid">
-      <div className="form-group">
-        <label>Pig *</label>
-        <select value={form.animal_id} onChange={set('animal_id')} required>
-          <option value="">Select Pig</option>
-          {pigs.map(p => <option key={p.animal_id} value={p.animal_id}>{p.tag_number} — {p.breed || 'Unknown Breed'}</option>)}
-        </select>
-      </div>
-      <div className="form-group">
-        <label>Visit Date *</label>
-        <input type="date" value={form.visit_date} onChange={set('visit_date')} required />
-      </div>
-      <div className="form-group">
-        <label>Veterinarian</label>
-        <input value={form.veterinarian || ''} onChange={set('veterinarian')} />
-      </div>
-      <div className="form-group">
-        <label>Diagnosis</label>
-        <input value={form.diagnosis || ''} onChange={set('diagnosis')} />
-      </div>
-      <div className="form-group span-2">
-        <label>Observation</label>
-        <input value={form.observation || ''} onChange={set('observation')} />
-      </div>
-    </div>
-  );
+
 
   return (
     <>
@@ -122,7 +96,31 @@ export default function Health() {
 
       {(modal === 'add' || modal === 'edit') && (
         <Modal title={modal === 'add' ? 'Add Health Record' : 'Edit Health Record'} onClose={close}>
-          <PigForm />
+          <div className="form-grid">
+            <div className="form-group">
+              <label>Pig *</label>
+              <select value={form.animal_id} onChange={set('animal_id')} required>
+                <option value="">Select Pig</option>
+                {pigs.map(p => <option key={p.animal_id} value={p.animal_id}>{p.tag_number} — {p.breed || 'Unknown Breed'}</option>)}
+              </select>
+            </div>
+            <div className="form-group">
+              <label>Visit Date *</label>
+              <input type="date" value={form.visit_date} onChange={set('visit_date')} required />
+            </div>
+            <div className="form-group">
+              <label>Veterinarian</label>
+              <input value={form.veterinarian || ''} onChange={set('veterinarian')} />
+            </div>
+            <div className="form-group">
+              <label>Diagnosis</label>
+              <input value={form.diagnosis || ''} onChange={set('diagnosis')} />
+            </div>
+            <div className="form-group span-2">
+              <label>Observation</label>
+              <input value={form.observation || ''} onChange={set('observation')} />
+            </div>
+          </div>
           <div className="modal-footer">
             <button className="btn-secondary" onClick={close}>Cancel</button>
             <button className="btn-primary" onClick={submit}>{modal === 'add' ? 'Add Record' : 'Save Changes'}</button>
