@@ -79,7 +79,7 @@ CREATE TABLE `pig` (
   `animal_id` int(11) NOT NULL,
   `tag_number` varchar(50) NOT NULL,
   `breed` varchar(100) DEFAULT NULL,
-  `gender` enum('Boar','Sow','Gilt','Barrow') NOT NULL,
+  `gender` enum('Boar','Sow') NOT NULL,
   `date_of_birth` date DEFAULT NULL,
   `status` enum('Healthy','Sick','Quarantined','Sold','Deceased') NOT NULL DEFAULT 'Healthy'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

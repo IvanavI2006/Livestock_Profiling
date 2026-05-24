@@ -99,7 +99,7 @@ export default function Breeding() {
               <label>Dam (Sow) *</label>
               <select value={form.animal_id} onChange={set('animal_id')} required>
                 <option value="">Select Dam</option>
-                {pigs.filter(p => p.gender === 'Sow' || p.gender === 'Gilt').map(p => <option key={p.animal_id} value={p.animal_id}>{p.tag_number}</option>)}
+                {pigs.filter(p => p.gender === 'Sow').map(p => <option key={p.animal_id} value={p.animal_id}>{p.tag_number}</option>)}
               </select>
             </div>
             <div className="form-group">

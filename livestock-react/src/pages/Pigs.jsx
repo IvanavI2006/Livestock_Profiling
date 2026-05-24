@@ -5,7 +5,7 @@ import StatusBadge from '../components/StatusBadge';
 import Toast, { useToast } from '../components/Toast';
 
 const BLANK = { tag_number: '', breed: '', gender: 'Boar', date_of_birth: '', status: 'Healthy' };
-const GENDERS = ['Boar', 'Sow', 'Gilt', 'Barrow'];
+const GENDERS = [{ value: 'Boar', label: 'Boar (Male)' }, { value: 'Sow', label: 'Sow (Female)' }];
 const STATUSES = ['Healthy', 'Sick', 'Quarantined', 'Sold', 'Deceased'];
 
 export default function Pigs() {
@@ -78,7 +78,7 @@ export default function Pigs() {
                 <tr key={p.animal_id}>
                   <td>{p.tag_number}</td>
                   <td>{p.breed || '—'}</td>
-                  <td>{p.gender}</td>
+                  <td>{p.gender === 'Boar' ? 'Boar (Male)' : 'Sow (Female)'}</td>
                   <td>{fmt(p.date_of_birth)}</td>
                   <td>{p.latest_weight ? `${p.latest_weight} kg` : '—'}</td>
                   <td><StatusBadge status={p.status} /></td>
@@ -107,7 +107,7 @@ export default function Pigs() {
             <div className="form-group">
               <label>Gender *</label>
               <select value={form.gender} onChange={set('gender')}>
-                {GENDERS.map(g => <option key={g}>{g}</option>)}
+                {GENDERS.map(g => <option key={g.value} value={g.value}>{g.label}</option>)}
               </select>
             </div>
             <div className="form-group">
